@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1f3d">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carteira">
+<title>Portfólio XTB</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!--
+  Página que abre a app do Apps Script em ecrã inteiro.
+  Não contém o endereço da app nem dados: o endereço é colado uma vez em cada
+  aparelho e fica guardado só nesse browser. Para trocar: abrir com ?trocar
+-->
+<style>
+  [hidden]{display:none!important}
+  html,body{margin:0;height:100%;background:#0f1f3d;color:#0f172a;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#0f1f3d}
+  .wrap{min-height:100%;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+  form{width:100%;max-width:460px;background:#fff;border-radius:16px;padding:28px;box-sizing:border-box;
+    box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .hd{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .hd img{width:40px;height:40px;border-radius:10px}
+  h1{font-size:19px;margin:0}
+  p{color:#475569;font-size:14px;line-height:1.5;margin:0 0 14px}
+  input{width:100%;box-sizing:border-box;padding:12px;font-size:15px;border:1px solid #cbd5e1;border-radius:10px;outline:none}
+  input:focus{border-color:#1f4fd1;box-shadow:0 0 0 3px rgba(31,79,209,.15)}
+  button{width:100%;margin-top:14px;padding:12px;font-size:15px;font-weight:600;border:0;border-radius:10px;
+    background:#1f4fd1;color:#fff;cursor:pointer}
+  button:hover{background:#1a43b3}
+  .err{color:#b91c1c;font-size:13px;margin:8px 0 0;display:none}
+  .note{font-size:12px;color:#64748b;margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap" id="setup" hidden>
+  <form id="f" novalidate>
+    <div class="hd"><img src="icon.png" alt=""><h1>Portfólio XTB</h1></div>
+    <p>Cola o endereço da tua app do Apps Script (o que termina em <b>/exec</b>). Só é pedido uma vez neste aparelho.</p>
+    <input id="u" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+      placeholder="https://script.google.com/macros/s/…/exec">
+    <div class="err" id="err">O endereço tem de começar por https://script.google.com/ e terminar em /exec.</div>
+    <button>Abrir</button>
+    <div class="note">O endereço fica guardado só neste browser. Para o trocar, abre esta página com <b>?trocar</b> no fim.</div>
+  </form>
+</div>
+<iframe id="app" title="Portfólio XTB" allow="clipboard-write"></iframe>
+<script>
+(function () {
+  var KEY = 'xtb-exec';
+  var OK = /^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[-\w]+\/exec$/;
+  var app = document.getElementById('app'), setup = document.getElementById('setup');
+  var f = document.getElementById('f'), u = document.getElementById('u'), err = document.getElementById('err');
+
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  function open(url) {
+    app.src = url;
+    app.style.display = 'block';
+    setup.hidden = true;
+    document.title = 'Portfólio XTB';
+  }
+
+  if (/[?&]trocar\b/.test(location.search)) {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    history.replaceState(null, '', location.pathname);
+  }
+
+  var saved = get();
+  if (saved && OK.test(saved)) open(saved);
+  else { setup.hidden = false; u.focus(); }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = u.value.trim().replace(/[?#].*$/, '');
+    if (!OK.test(v)) { err.style.display = 'block'; u.focus(); return; }
+    err.style.display = 'none';
+    set(v);
+    open(v);
+  });
+})();
+</script>
+</body>
+</html>
