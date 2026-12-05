@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1f3d">
+<meta name="theme-color" content="#0f1f3a">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,7 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carteira">
 <title>Portfólio XTB</title>
-<link rel="icon" type="image/png" href="icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!--
@@ -20,27 +21,86 @@
   aparelho e fica guardado só nesse browser. Para trocar: abrir com ?trocar
 -->
 <style>
+  :root{--bg:#0f1f3a;--up:#22c58b;--blue:#3d6bff}
   [hidden]{display:none!important}
-  html,body{margin:0;height:100%;background:#0f1f3d;color:#0f172a;
+  html,body{margin:0;height:100%;background:var(--bg);color:#0f172a;overflow:hidden;
     font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#0f1f3d}
-  .wrap{min-height:100%;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--bg);visibility:hidden}
+  #app.on{visibility:visible}
+
+  /* ---------- carregamento: gráfico de valorização a subir ---------- */
+  #ld{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--bg);
+    transition:opacity .28s ease;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+  #ld.out{opacity:0;pointer-events:none}
+  .ldbox{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .chart{width:min(56vw,220px);height:auto;overflow:visible}
+  .grid line{stroke:rgba(255,255,255,.07);stroke-width:1}
+  .line{fill:none;stroke:url(#lg);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.1s cubic-bezier(.55,.05,.25,1) infinite}
+  .area{fill:url(#ag);animation:area 2.1s ease infinite}
+  .cpr{transform-box:view-box;transform-origin:0 0;animation:clip 2.1s cubic-bezier(.55,.05,.25,1) infinite}
+  .dot{fill:var(--up);opacity:0;transform-box:fill-box;transform-origin:center;animation:dot 2.1s ease infinite}
+  .halo{fill:var(--up);opacity:0;transform-box:fill-box;transform-origin:center;animation:halo 2.1s ease-out infinite}
+  @keyframes draw{0%{stroke-dashoffset:1;opacity:1}52%{stroke-dashoffset:0;opacity:1}86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+  @keyframes area{0%,86%{opacity:1}100%{opacity:0}}
+  @keyframes clip{0%{transform:scaleX(0)}52%,100%{transform:scaleX(1)}}
+  @keyframes dot{0%,46%{opacity:0;transform:scale(.2)}56%{opacity:1;transform:scale(1.15)}62%,86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+  @keyframes halo{0%,52%{opacity:0;transform:scale(1)}58%{opacity:.45;transform:scale(1)}86%,100%{opacity:0;transform:scale(3.2)}}
+  .ldname{color:rgba(255,255,255,.88);font-size:15px;font-weight:600;letter-spacing:.01em}
+  .ldslow{color:rgba(255,255,255,.6);font-size:13px;text-align:center;line-height:1.5;max-width:260px;
+    opacity:0;transition:opacity .4s}
+  .ldslow.on{opacity:1}
+  .ldslow button{margin-top:10px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);
+    border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){
+    .line{animation:none;stroke-dashoffset:0}.area{animation:none;opacity:1}.cpr{animation:none}
+    .dot{animation:none;opacity:1}.halo{display:none}
+    .ldname{animation:pulse 1.6s ease-in-out infinite}
+    @keyframes pulse{50%{opacity:.5}}
+  }
+
+  /* ---------- primeira vez neste aparelho: pedir o endereço ---------- */
+  .wrap{min-height:100%;display:grid;place-items:center;padding:24px;box-sizing:border-box;overflow:auto}
   form{width:100%;max-width:460px;background:#fff;border-radius:16px;padding:28px;box-sizing:border-box;
     box-shadow:0 20px 50px rgba(0,0,0,.35)}
   .hd{display:flex;align-items:center;gap:12px;margin-bottom:18px}
   .hd img{width:40px;height:40px;border-radius:10px}
   h1{font-size:19px;margin:0}
   p{color:#475569;font-size:14px;line-height:1.5;margin:0 0 14px}
-  input{width:100%;box-sizing:border-box;padding:12px;font-size:15px;border:1px solid #cbd5e1;border-radius:10px;outline:none}
+  input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;outline:none}
   input:focus{border-color:#1f4fd1;box-shadow:0 0 0 3px rgba(31,79,209,.15)}
-  button{width:100%;margin-top:14px;padding:12px;font-size:15px;font-weight:600;border:0;border-radius:10px;
+  form button{width:100%;margin-top:14px;padding:12px;font-size:15px;font-weight:600;border:0;border-radius:10px;
     background:#1f4fd1;color:#fff;cursor:pointer}
-  button:hover{background:#1a43b3}
+  form button:hover{background:#1a43b3}
   .err{color:#b91c1c;font-size:13px;margin:8px 0 0;display:none}
   .note{font-size:12px;color:#64748b;margin:14px 0 0}
 </style>
 </head>
 <body>
+<div id="ld" role="status" aria-label="A carregar o portfólio" hidden>
+  <div class="ldbox">
+    <svg class="chart" viewBox="0 0 220 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#3d6bff"/><stop offset="1" stop-color="#22c58b"/>
+        </linearGradient>
+        <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#22c58b" stop-opacity=".28"/><stop offset="1" stop-color="#22c58b" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="cp"><rect class="cpr" x="0" y="0" width="222" height="120"/></clipPath>
+      </defs>
+      <g class="grid"><line x1="0" y1="30" x2="220" y2="30"/><line x1="0" y1="65" x2="220" y2="65"/><line x1="0" y1="100" x2="220" y2="100"/></g>
+      <path class="area" clip-path="url(#cp)" d="M4 98 L34 90 L56 94 L82 76 L104 80 L128 60 L150 66 L174 42 L194 46 L214 20 L214 112 L4 112 Z"/>
+      <path class="line" pathLength="1" d="M4 98 L34 90 L56 94 L82 76 L104 80 L128 60 L150 66 L174 42 L194 46 L214 20"/>
+      <circle class="halo" cx="214" cy="20" r="5"/>
+      <circle class="dot" cx="214" cy="20" r="5"/>
+    </svg>
+    <div class="ldname">Portfólio XTB</div>
+    <div class="ldslow" id="slow">Está a demorar mais do que o normal.<br>
+      <button type="button" id="retry">Tentar de novo</button></div>
+  </div>
+</div>
+
 <div class="wrap" id="setup" hidden>
   <form id="f" novalidate>
     <div class="hd"><img src="icon.png" alt=""><h1>Portfólio XTB</h1></div>
@@ -52,23 +112,44 @@
     <div class="note">O endereço fica guardado só neste browser. Para o trocar, abre esta página com <b>?trocar</b> no fim.</div>
   </form>
 </div>
+
 <iframe id="app" title="Portfólio XTB" allow="clipboard-write"></iframe>
+
 <script>
 (function () {
   var KEY = 'xtb-exec';
   var OK = /^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[-\w]+\/exec$/;
-  var app = document.getElementById('app'), setup = document.getElementById('setup');
-  var f = document.getElementById('f'), u = document.getElementById('u'), err = document.getElementById('err');
+  var $ = function (id) { return document.getElementById(id); };
+  var app = $('app'), setup = $('setup'), ld = $('ld'), slow = $('slow');
+  var timers = [], shown = false;
 
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+
+  // Tira a animação: quando a app avisa que está pronta (PIN ou dados no ecrã).
+  function reveal() {
+    if (shown) return; shown = true; clear();
+    app.classList.add('on');
+    ld.classList.add('out');
+    setTimeout(function () { ld.hidden = true; }, 300);
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.data === 'xtb-ready' && /^https:\/\/[-\w.]+\.googleusercontent\.com$/.test(e.origin)) reveal();
+  });
 
   function open(url) {
-    app.src = url;
-    app.style.display = 'block';
     setup.hidden = true;
-    document.title = 'Portfólio XTB';
+    ld.hidden = false; ld.classList.remove('out'); slow.classList.remove('on');
+    shown = false; app.classList.remove('on'); clear();
+    // Versões antigas da app não avisam: mostra-a 4 s depois de a página do Google carregar.
+    app.onload = function () { timers.push(setTimeout(reveal, 4000)); };
+    timers.push(setTimeout(function () { slow.classList.add('on'); }, 12000));
+    app.src = url;
   }
+
+  $('retry').onclick = function () { location.reload(); };
 
   if (/[?&]trocar\b/.test(location.search)) {
     try { localStorage.removeItem(KEY); } catch (e) {}
@@ -77,10 +158,11 @@
 
   var saved = get();
   if (saved && OK.test(saved)) open(saved);
-  else { setup.hidden = false; u.focus(); }
+  else { setup.hidden = false; $('u').focus(); }
 
-  f.addEventListener('submit', function (e) {
+  $('f').addEventListener('submit', function (e) {
     e.preventDefault();
+    var u = $('u'), err = $('err');
     var v = u.value.trim().replace(/[?#].*$/, '');
     if (!OK.test(v)) { err.style.display = 'block'; u.focus(); return; }
     err.style.display = 'none';
