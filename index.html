@@ -32,7 +32,7 @@
   #ld{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--bg);
     transition:opacity .28s ease;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
   #ld.out{opacity:0;pointer-events:none}
-  .ldbox{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .ldbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
   .chart{width:min(56vw,220px);height:auto;overflow:visible}
   .grid line{stroke:rgba(255,255,255,.07);stroke-width:1}
   .line{fill:none;stroke:url(#lg);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
@@ -46,8 +46,7 @@
   @keyframes clip{0%{transform:scaleX(0)}52%,100%{transform:scaleX(1)}}
   @keyframes dot{0%,46%{opacity:0;transform:scale(.2)}56%{opacity:1;transform:scale(1.15)}62%,86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
   @keyframes halo{0%,52%{opacity:0;transform:scale(1)}58%{opacity:.45;transform:scale(1)}86%,100%{opacity:0;transform:scale(3.2)}}
-  .ldname{color:rgba(255,255,255,.88);font-size:15px;font-weight:600;letter-spacing:.01em}
-  .ldslow{color:rgba(255,255,255,.6);font-size:13px;text-align:center;line-height:1.5;max-width:260px;
+  .ldslow{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:260px;color:rgba(255,255,255,.6);font-size:13px;text-align:center;line-height:1.5;max-width:260px;
     opacity:0;transition:opacity .4s}
   .ldslow.on{opacity:1}
   .ldslow button{margin-top:10px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);
@@ -55,7 +54,7 @@
   @media (prefers-reduced-motion:reduce){
     .line{animation:none;stroke-dashoffset:0}.area{animation:none;opacity:1}.cpr{animation:none}
     .dot{animation:none;opacity:1}.halo{display:none}
-    .ldname{animation:pulse 1.6s ease-in-out infinite}
+    .chart{animation:pulse 1.6s ease-in-out infinite}
     @keyframes pulse{50%{opacity:.5}}
   }
 
@@ -95,7 +94,6 @@
       <circle class="halo" cx="214" cy="20" r="5"/>
       <circle class="dot" cx="214" cy="20" r="5"/>
     </svg>
-    <div class="ldname">Portfólio XTB</div>
     <div class="ldslow" id="slow">Está a demorar mais do que o normal.<br>
       <button type="button" id="retry">Tentar de novo</button></div>
   </div>
