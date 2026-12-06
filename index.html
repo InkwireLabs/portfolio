@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carteira">
 <title>Portfólio XTB</title>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=5">
-<link rel="icon" type="image/png" href="favicon.png?v=5">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
-<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=6">
+<link rel="icon" type="image/png" href="favicon.png?v=6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
+<link rel="manifest" href="manifest.webmanifest?v=6">
 <!--
   Página que abre a app do Apps Script em ecrã inteiro.
   Não contém o endereço da app nem dados: o endereço é colado uma vez em cada
@@ -34,7 +34,10 @@
   #ld.out{opacity:0;pointer-events:none}
   .ldbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
   /* logótipo animado */
-  .mark{width:min(44vw,170px);height:auto;display:block}
+  /* Mesmo tamanho do anel no ecrã de arranque do Android (ícone de 240 dp, anel a 62% dele): não há salto ao passar para a página.
+     A animação começa com o gráfico já completo, como no ícone, e só depois recomeça a desenhar as velas. */
+  .mark{width:149px;height:auto;display:block}
+  .cd,.cd .wk,.cd .bd{animation-delay:-4.4s!important}
   /* as velas desenham-se uma a uma (um gráfico a formar-se); no fim apagam-se juntas e recomeça */
   .ring{animation:breathe 4.5s ease-in-out infinite}@keyframes breathe{50%{opacity:.82}}.cd{opacity:0}.cd .wk,.cd .bd{transform-box:fill-box}.c0{animation:k0 7.2s infinite}@keyframes k0{0%,0.00%{opacity:0}1.67%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c0 .wk{transform-origin:center;animation:w0 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w0{0%,0.00%{transform:scaleY(0)}6.25%,100%{transform:scaleY(1)}}.c0 .bd{transform-origin:bottom;animation:b0 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b0{0%,1.11%{transform:scaleY(0)}7.36%,100%{transform:scaleY(1)}}.c1{animation:k1 7.2s infinite}@keyframes k1{0%,10.42%{opacity:0}12.08%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c1 .wk{transform-origin:center;animation:w1 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w1{0%,10.42%{transform:scaleY(0)}16.67%,100%{transform:scaleY(1)}}.c1 .bd{transform-origin:top;animation:b1 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b1{0%,11.53%{transform:scaleY(0)}17.78%,100%{transform:scaleY(1)}}.c2{animation:k2 7.2s infinite}@keyframes k2{0%,20.83%{opacity:0}22.50%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c2 .wk{transform-origin:center;animation:w2 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w2{0%,20.83%{transform:scaleY(0)}27.08%,100%{transform:scaleY(1)}}.c2 .bd{transform-origin:bottom;animation:b2 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b2{0%,21.94%{transform:scaleY(0)}28.19%,100%{transform:scaleY(1)}}.c3{animation:k3 7.2s infinite}@keyframes k3{0%,31.25%{opacity:0}32.92%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c3 .wk{transform-origin:center;animation:w3 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w3{0%,31.25%{transform:scaleY(0)}37.50%,100%{transform:scaleY(1)}}.c3 .bd{transform-origin:bottom;animation:b3 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b3{0%,32.36%{transform:scaleY(0)}38.61%,100%{transform:scaleY(1)}}.c4{animation:k4 7.2s infinite}@keyframes k4{0%,41.67%{opacity:0}43.33%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c4 .wk{transform-origin:center;animation:w4 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w4{0%,41.67%{transform:scaleY(0)}47.92%,100%{transform:scaleY(1)}}.c4 .bd{transform-origin:top;animation:b4 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b4{0%,42.78%{transform:scaleY(0)}49.03%,100%{transform:scaleY(1)}}.c5{animation:k5 7.2s infinite}@keyframes k5{0%,52.08%{opacity:0}53.75%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c5 .wk{transform-origin:center;animation:w5 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w5{0%,52.08%{transform:scaleY(0)}58.33%,100%{transform:scaleY(1)}}.c5 .bd{transform-origin:bottom;animation:b5 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b5{0%,53.19%{transform:scaleY(0)}59.44%,100%{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.ring,.cd,.cd .wk,.cd .bd{animation:none!important;opacity:1;transform:none}}
   .ldslow{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:260px;color:rgba(255,255,255,.6);font-size:13px;text-align:center;line-height:1.5;max-width:260px;
@@ -71,7 +74,7 @@
 
 <div class="wrap" id="setup" hidden>
   <form id="f" novalidate>
-    <div class="hd"><img src="icon.png?v=5" alt=""><h1>Portfólio XTB</h1></div>
+    <div class="hd"><img src="icon.png?v=6" alt=""><h1>Portfólio XTB</h1></div>
     <p>Cola o endereço da tua app do Apps Script (o que termina em <b>/exec</b>). Só é pedido uma vez neste aparelho.</p>
     <input id="u" type="url" inputmode="url" autocomplete="off" spellcheck="false"
       placeholder="https://script.google.com/macros/s/…/exec">
