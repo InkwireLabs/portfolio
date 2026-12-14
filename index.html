@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1f3a">
+<meta name="theme-color" content="#0b0f19">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,17 +11,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carteira">
 <title>Portfólio XTB</title>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=6">
-<link rel="icon" type="image/png" href="favicon.png?v=6">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
-<link rel="manifest" href="manifest.webmanifest?v=6">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=11">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=11">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=11">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=11">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=11">
+<link rel="manifest" href="manifest.webmanifest?v=11">
 <!--
   Página que abre a app do Apps Script em ecrã inteiro.
   Não contém o endereço da app nem dados: o endereço é colado uma vez em cada
   aparelho e fica guardado só nesse browser. Para trocar: abrir com ?trocar
 -->
 <style>
-  :root{--bg:#0f1f3a;--up:#22c58b;--blue:#3d6bff}
+  :root{--bg:#0b0f19;--up:#22c58b;--blue:#2f5bff}
   [hidden]{display:none!important}
   html,body{margin:0;height:100%;background:var(--bg);color:#0f172a;overflow:hidden;
     font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -34,11 +36,12 @@
   #ld.out{opacity:0;pointer-events:none}
   .ldbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
   /* logótipo animado */
-  /* Mesmo tamanho do anel no ecrã de arranque do Android (ícone de 240 dp, anel a 62% dele): não há salto ao passar para a página.
-     */
-  .mark{width:149px;height:auto;display:block}
-  /* as velas desenham-se uma a uma (um gráfico a formar-se), desde o início; no fim apagam-se juntas e recomeça */
-  .ring{animation:breathe 4.5s ease-in-out infinite}@keyframes breathe{50%{opacity:.82}}.cd{opacity:0}.cd .wk,.cd .bd{transform-box:fill-box}.c0{animation:k0 7.2s infinite}@keyframes k0{0%,0.00%{opacity:0}1.67%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c0 .wk{transform-origin:center;animation:w0 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w0{0%,0.00%{transform:scaleY(0)}6.25%,100%{transform:scaleY(1)}}.c0 .bd{transform-origin:bottom;animation:b0 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b0{0%,1.11%{transform:scaleY(0)}7.36%,100%{transform:scaleY(1)}}.c1{animation:k1 7.2s infinite}@keyframes k1{0%,10.42%{opacity:0}12.08%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c1 .wk{transform-origin:center;animation:w1 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w1{0%,10.42%{transform:scaleY(0)}16.67%,100%{transform:scaleY(1)}}.c1 .bd{transform-origin:top;animation:b1 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b1{0%,11.53%{transform:scaleY(0)}17.78%,100%{transform:scaleY(1)}}.c2{animation:k2 7.2s infinite}@keyframes k2{0%,20.83%{opacity:0}22.50%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c2 .wk{transform-origin:center;animation:w2 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w2{0%,20.83%{transform:scaleY(0)}27.08%,100%{transform:scaleY(1)}}.c2 .bd{transform-origin:bottom;animation:b2 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b2{0%,21.94%{transform:scaleY(0)}28.19%,100%{transform:scaleY(1)}}.c3{animation:k3 7.2s infinite}@keyframes k3{0%,31.25%{opacity:0}32.92%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c3 .wk{transform-origin:center;animation:w3 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w3{0%,31.25%{transform:scaleY(0)}37.50%,100%{transform:scaleY(1)}}.c3 .bd{transform-origin:bottom;animation:b3 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b3{0%,32.36%{transform:scaleY(0)}38.61%,100%{transform:scaleY(1)}}.c4{animation:k4 7.2s infinite}@keyframes k4{0%,41.67%{opacity:0}43.33%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c4 .wk{transform-origin:center;animation:w4 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w4{0%,41.67%{transform:scaleY(0)}47.92%,100%{transform:scaleY(1)}}.c4 .bd{transform-origin:top;animation:b4 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b4{0%,42.78%{transform:scaleY(0)}49.03%,100%{transform:scaleY(1)}}.c5{animation:k5 7.2s infinite}@keyframes k5{0%,52.08%{opacity:0}53.75%,81.94%{opacity:1}90.28%,100%{opacity:0}}.c5 .wk{transform-origin:center;animation:w5 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes w5{0%,52.08%{transform:scaleY(0)}58.33%,100%{transform:scaleY(1)}}.c5 .bd{transform-origin:bottom;animation:b5 7.2s infinite cubic-bezier(.2,.8,.2,1)}@keyframes b5{0%,53.19%{transform:scaleY(0)}59.44%,100%{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.ring,.cd,.cd .wk,.cd .bd{animation:none!important;opacity:1;transform:none}}
+  /* Mesmo tamanho da marca no ecrã de arranque do Android (ícone de 240 dp, marca a ~42% dele): não há salto ao passar para a página. */
+  .mark{width:113px;height:auto;display:block}
+  /* a fatia sai do círculo, fica um instante e volta: a carteira a crescer. Parada para quem pede menos movimento */
+  .mark .sl{animation:sl 2.6s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes sl{0%,12%{transform:translate(-8px,8px)}42%,82%{transform:translate(0,0)}100%{transform:translate(-8px,8px)}}
+  @media (prefers-reduced-motion:reduce){.mark .sl{animation:none}}
   .ldslow{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:260px;color:rgba(255,255,255,.6);font-size:13px;text-align:center;line-height:1.5;max-width:260px;
     opacity:0;transition:opacity .4s}
   .ldslow.on{opacity:1}
@@ -54,10 +57,10 @@
   h1{font-size:19px;margin:0}
   p{color:#475569;font-size:14px;line-height:1.5;margin:0 0 14px}
   input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;outline:none}
-  input:focus{border-color:#1f4fd1;box-shadow:0 0 0 3px rgba(31,79,209,.15)}
+  input:focus{border-color:#2f5bff;box-shadow:0 0 0 3px rgba(47,91,255,.18)}
   form button{width:100%;margin-top:14px;padding:12px;font-size:15px;font-weight:600;border:0;border-radius:10px;
-    background:#1f4fd1;color:#fff;cursor:pointer}
-  form button:hover{background:#1a43b3}
+    background:#2f5bff;color:#fff;cursor:pointer}
+  form button:hover{background:#2448d6}
   .err{color:#b91c1c;font-size:13px;margin:8px 0 0;display:none}
   .note{font-size:12px;color:#64748b;margin:14px 0 0}
 </style>
@@ -65,7 +68,7 @@
 <body>
 <div id="ld" role="status" aria-label="A carregar o portfólio" hidden>
   <div class="ldbox">
-    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="xlg" x1="80" y1="12" x2="58" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7CF5C6"/><stop offset="1" stop-color="#0EA672"/></linearGradient><linearGradient id="xls" x1="45" y1="94" x2="10" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8E9AAE"/><stop offset=".3" stop-color="#DDE3EC"/><stop offset=".55" stop-color="#A3AEBF"/><stop offset=".8" stop-color="#E6EBF2"/><stop offset="1" stop-color="#8591A5"/></linearGradient><linearGradient id="xlr" x1="10" y1="45" x2="40" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E5484D"/></linearGradient><linearGradient id="xlcg" x1="0" y1="22" x2="0" y2="78" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6EF0BE"/><stop offset="1" stop-color="#10B981"/></linearGradient><linearGradient id="xlcr" x1="0" y1="22" x2="0" y2="78" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E5484D"/></linearGradient></defs><g class="ring"><circle cx="50" cy="50" r="42" fill="none" stroke="url(#xlg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="118.72 263.89" transform="rotate(-77.38 50 50)"/><circle cx="50" cy="50" r="42" fill="none" stroke="url(#xls)" stroke-width="12" stroke-linecap="round" stroke-dasharray="60.67 263.89" transform="rotate(109.82 50 50)"/><circle cx="50" cy="50" r="42" fill="none" stroke="url(#xlr)" stroke-width="12" stroke-linecap="round" stroke-dasharray="29.00 263.89" transform="rotate(217.82 50 50)"/></g><g class="cd c0"><line class="wk" x1="28.0" x2="28.0" y1="55.72" y2="68.71" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"/><rect class="bd" x="24.7" y="58.54" width="6.6" height="6.779999999999994" rx="1.8" fill="url(#xlcg)"/></g><g class="cd c1"><line class="wk" x1="36.8" x2="36.8" y1="56.28" y2="67.58" stroke="#F87171" stroke-width="2.4" stroke-linecap="round"/><rect class="bd" x="33.5" y="58.54" width="6.6" height="6.210000000000001" rx="1.8" fill="url(#xlcr)"/></g><g class="cd c2"><line class="wk" x1="45.6" x2="45.6" y1="49.5" y2="68.14" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"/><rect class="bd" x="42.300000000000004" y="52.89" width="6.6" height="11.86" rx="1.8" fill="url(#xlcg)"/></g><g class="cd c3"><line class="wk" x1="54.400000000000006" x2="54.400000000000006" y1="42.16" y2="56.28" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"/><rect class="bd" x="51.10000000000001" y="44.98" width="6.6" height="7.910000000000004" rx="1.8" fill="url(#xlcg)"/></g><g class="cd c4"><line class="wk" x1="63.2" x2="63.2" y1="42.72" y2="53.45" stroke="#F87171" stroke-width="2.4" stroke-linecap="round"/><rect class="bd" x="59.900000000000006" y="44.98" width="6.6" height="5.650000000000006" rx="1.8" fill="url(#xlcr)"/></g><g class="cd c5"><line class="wk" x1="72.0" x2="72.0" y1="31.42" y2="53.45" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"/><rect class="bd" x="68.7" y="34.81" width="6.6" height="15.82" rx="1.8" fill="url(#xlcg)"/></g></svg>
+    <svg class="mark" viewBox="12 12 76 76" aria-hidden="true"><path class="dk" d="M46 54L76 54A30 30 0 1 1 46 24Z" fill="#fff"/><path class="sl" d="M54 46L54 16A30 30 0 0 1 84 46Z" fill="#5B82FF"/></svg>
     <div class="ldslow" id="slow">Está a demorar mais do que o normal.<br>
       <button type="button" id="retry">Tentar de novo</button></div>
   </div>
@@ -73,7 +76,7 @@
 
 <div class="wrap" id="setup" hidden>
   <form id="f" novalidate>
-    <div class="hd"><img src="icon.png?v=6" alt=""><h1>Portfólio XTB</h1></div>
+    <div class="hd"><img src="icon.png?v=11" alt=""><h1>Portfólio XTB</h1></div>
     <p>Cola o endereço da tua app do Apps Script (o que termina em <b>/exec</b>). Só é pedido uma vez neste aparelho.</p>
     <input id="u" type="url" inputmode="url" autocomplete="off" spellcheck="false"
       placeholder="https://script.google.com/macros/s/…/exec">
