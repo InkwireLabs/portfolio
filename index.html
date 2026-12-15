@@ -38,9 +38,10 @@
   /* logótipo animado */
   /* Mesmo tamanho da marca no ecrã de arranque do Android (ícone de 240 dp, marca a ~42% dele): não há salto ao passar para a página. */
   .mark{width:113px;height:auto;display:block}
-  /* a fatia sai do círculo, fica um instante e volta: a carteira a crescer. Parada para quem pede menos movimento */
-  .mark .sl{animation:sl 2.6s cubic-bezier(.4,0,.2,1) infinite}
-  @keyframes sl{0%,12%{transform:translate(-5px,5px)}42%,82%{transform:translate(0,0)}100%{transform:translate(-8px,8px)}}
+  /* a fatia encolhe e volta a crescer a partir do seu canto (50,50): o intervalo para o bloco fica sempre igual,
+     nunca toca no branco nem sai da caixa. Parada para quem pede menos movimento */
+  .mark .sl{transform-box:view-box;transform-origin:50px 50px;animation:sl 2.4s infinite}
+  @keyframes sl{0%,14%{transform:scale(1);animation-timing-function:cubic-bezier(.4,0,.6,1)}44%,52%{transform:scale(.8);animation-timing-function:cubic-bezier(.3,1.25,.5,1)}78%,100%{transform:scale(1)}}
   @media (prefers-reduced-motion:reduce){.mark .sl{animation:none}}
   .ldslow{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:260px;color:rgba(255,255,255,.6);font-size:13px;text-align:center;line-height:1.5;max-width:260px;
     opacity:0;transition:opacity .4s}
