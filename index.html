@@ -10,13 +10,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carteira">
-<title>Portfólio XTB</title>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=13">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=13">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=13">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=13">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=13">
-<link rel="manifest" href="manifest.webmanifest?v=13">
+<title>Portfólio</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=14">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=14">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=14">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=14">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=14">
+<link rel="manifest" href="manifest.webmanifest?v=14">
 <!--
   Página que abre a app do Apps Script em ecrã inteiro.
   Não contém o endereço da app nem dados: o endereço é colado uma vez em cada
@@ -40,7 +40,7 @@
   .mark{width:113px;height:auto;display:block}
   /* a fatia sai do círculo, fica um instante e volta: a carteira a crescer. Parada para quem pede menos movimento */
   .mark .sl{animation:sl 2.6s cubic-bezier(.4,0,.2,1) infinite}
-  @keyframes sl{0%,12%{transform:translate(-8px,8px)}42%,82%{transform:translate(0,0)}100%{transform:translate(-8px,8px)}}
+  @keyframes sl{0%,12%{transform:translate(-5px,5px)}42%,82%{transform:translate(0,0)}100%{transform:translate(-8px,8px)}}
   @media (prefers-reduced-motion:reduce){.mark .sl{animation:none}}
   .ldslow{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:260px;color:rgba(255,255,255,.6);font-size:13px;text-align:center;line-height:1.5;max-width:260px;
     opacity:0;transition:opacity .4s}
@@ -68,7 +68,7 @@
 <body>
 <div id="ld" role="status" aria-label="A carregar o portfólio" hidden>
   <div class="ldbox">
-    <svg class="mark" viewBox="12 12 76 76" aria-hidden="true"><path class="dk" d="M46 54L76 54A30 30 0 1 1 46 24Z" fill="#fff"/><path class="sl" d="M54 46L54 16A30 30 0 0 1 84 46Z" fill="#5B82FF"/></svg>
+    <svg class="mark" viewBox="16 16 68 68" aria-hidden="true"><path class="dk" d="M19 25a6 6 0 0 1 6-6H44V56H81V75a6 6 0 0 1-6 6H25a6 6 0 0 1-6-6Z" fill="#fff"/><path class="sl" d="M50 50L50 19A31 31 0 0 1 81 50Z" fill="#5B82FF"/></svg>
     <div class="ldslow" id="slow">Está a demorar mais do que o normal.<br>
       <button type="button" id="retry">Tentar de novo</button></div>
   </div>
@@ -76,8 +76,8 @@
 
 <div class="wrap" id="setup" hidden>
   <form id="f" novalidate>
-    <div class="hd"><img src="icon.png?v=13" alt=""><h1>Portfólio XTB</h1></div>
-    <p>Cola o endereço da tua app do Apps Script (o que termina em <b>/exec</b>). Só é pedido uma vez neste aparelho.</p>
+    <div class="hd"><img src="icon.png?v=14" alt=""><h1>Portfólio</h1></div>
+    <p>Cola o endereço da tua app do Apps Script (o que termina em <b>/exec</b>). A página só o pede uma vez neste aparelho.</p>
     <input id="u" type="url" inputmode="url" autocomplete="off" spellcheck="false"
       placeholder="https://script.google.com/macros/s/…/exec">
     <div class="err" id="err">O endereço tem de começar por https://script.google.com/ e terminar em /exec.</div>
@@ -86,7 +86,7 @@
   </form>
 </div>
 
-<iframe id="app" title="Portfólio XTB" allow="clipboard-write"></iframe>
+<iframe id="app" title="Portfólio" allow="clipboard-write"></iframe>
 
 <script>
 (function () {
